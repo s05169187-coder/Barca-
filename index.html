@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FC Barcelona</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#club">النادي</a>
+<a href="#contact">تواصل</a>
+</nav>
+
+<!-- ========== الرئيسية ========== -->
+<section class="view" id="home">
+<div id="bgimg"></div>
+<canvas id="bgcanvas"></canvas>
+<div class="card">
+<canvas id="title" class="t" aria-label="FCB - FC Barcelona"></canvas>
+<a class="btn" href="#news">ادخل الموقع</a>
+</div>
+</section>
+
+<!-- ========== الأخبار ========== -->
+<section class="view" id="news">
+<div class="page">
+<canvas id="newsTitle" class="t" aria-label="NEWS"></canvas>
+<div id="newslist"></div>
+<p class="nnote" id="nnote"></p>
+</div>
+</section>
+
+<!-- ========== النادي ========== -->
+<section class="view" id="club">
+<video id="clubVideo" src="club.mp4" muted loop playsinline preload="auto"></video>
+<div class="page">
+<canvas id="clubTitle" class="t" aria-label="PLAYERS"></canvas>
+<div id="plist"></div>
+</div>
+</section>
+
+<!-- نافذة فيديو اللاعب -->
+<div id="modal">
+<div class="mbox">
+<div class="mtop">
+<h2 id="mname"></h2>
+<button id="mclose" aria-label="إغلاق">✕</button>
+</div>
+<video id="mvid" controls playsinline></video>
+<p id="mempty">لقطات اللاعب هتتضاف قريب</p>
+</div>
+</div>
+
+<!-- ========== تواصل ========== -->
+<section class="view" id="contact">
+<div class="page">
+<canvas id="contactTitle" class="t" aria-label="CONTACT"></canvas>
+
+<a class="ct" href="https://wa.me/201016774950" target="_blank"><small>واتساب</small><span dir="ltr">01016774950</span></a>
+<a class="ct" href="https://instagram.com/fcb.94072079" target="_blank"><small>إنستجرام</small><span dir="ltr">@fcb.94072079</span></a>
+<a class="ct" href="mailto:fcb20371@gmail.com"><small>البريد</small><span dir="ltr">fcb20371@gmail.com</span></a>
+
+</div>
+</section>
+
+<!-- ========== الأغنية ========== -->
+<audio id="song" src="song.mp3" loop muted autoplay playsinline></audio>
+<button id="mbtn" class="off" aria-label="الصوت">
+<svg viewBox="0 0 24 24">
+<polygon points="3,9 8,9 13,5 13,19 8,15 3,15" fill="#fbbf24"/>
+<path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/>
+<path class="w" d="M19 6a8.5 8.5 0 0 1 0 12"/>
+<g class="x"><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></g>
+</svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
