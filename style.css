@@ -1,0 +1,69 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:14px;text-align:center;background:transparent}
+nav a{color:#fbbf24;margin:0 8px;text-decoration:none;text-shadow:0 2px 6px #000}
+.view{position:fixed;inset:0;display:none;overflow-y:auto;background:#000}
+.view.active{display:block}
+.page{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:60px 0 40px}
+canvas.t{display:block;margin:0 auto}
+.btn{display:inline-block;margin-top:12px;padding:10px 26px;background:#fbbf24;color:#000;border-radius:25px;text-decoration:none;font-weight:bold}
+
+/* الأخبار */
+#newslist{width:92%;max-width:480px;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.nw{padding:14px 16px;border-right:3px solid #fbbf24;background:#ffffff0d;border-radius:4px;display:flex;flex-direction:column;gap:6px}
+.nw small{color:#9ca3af;font-size:12px}
+.nw h3{color:#fbbf24;font-size:17px;line-height:1.5}
+.nw p{color:#e5e7eb;font-size:14px;line-height:1.8}
+.nw a{align-self:flex-start;color:#fbbf24;font-size:13px;text-decoration:none;border-bottom:1px solid #fbbf2466}
+.nnote{width:92%;max-width:480px;margin-top:8px;color:#6b7280;font-size:11px;text-align:center}
+
+/* النادي: الفيديو في الخلفية */
+#clubVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3;z-index:0}
+#club .page{position:relative;z-index:1}
+
+/* قايمة اللاعيبة (عرض الكارت بيتظبط من الجافاسكربت: CARD_W) */
+#plist{width:100%;margin-top:18px;display:flex;flex-direction:column;align-items:center}
+.pl{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:none;color:#fff;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.pl:active{transform:scale(.97)}
+.pl .ph{position:relative;width:100%;aspect-ratio:1/1.1;border-radius:20px;border:2px solid #fbbf24;overflow:hidden;background:linear-gradient(135deg,#004d98,#a50044);display:flex;align-items:center;justify-content:center}
+.pl .ph em{font-size:92px;font-weight:bold;font-style:italic;font-family:Georgia,serif;color:#ffffffcc}
+.pl .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.pl canvas{display:block}
+
+/* النقط الملتوية والسهم اللي بين البطايق */
+.sep{margin:12px 0;line-height:0}
+.sep svg{width:80px;height:164px;overflow:visible}
+
+/* نافذة فيديو اللاعب (شاشة كاملة) */
+#modal{position:fixed;inset:0;z-index:50;background:#000;display:none}
+#modal.open{display:block}
+.mbox{position:absolute;inset:0;width:100%;height:100%}
+.mtop{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:space-between;direction:ltr;padding:14px 16px;background:linear-gradient(180deg,#000000b3,transparent);pointer-events:none}
+.mtop>*{pointer-events:auto}
+#mname{color:#fbbf24;font-size:20px;font-style:italic;font-family:Georgia,serif;text-shadow:0 2px 6px #000}
+#mclose{width:40px;height:40px;border-radius:50%;border:1px solid #fbbf2488;background:#00000099;color:#fbbf24;font-size:18px;cursor:pointer}
+#mvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;border:none;border-radius:0}
+#mempty{display:none;position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);padding:40px 10px;text-align:center;color:#9ca3af;border:1px dashed #fbbf2455;border-radius:8px}
+
+/* تواصل */
+.ct{width:92%;max-width:480px;margin-top:14px;padding:14px 16px;border-right:3px solid #fbbf24;background:#ffffff0d;display:flex;flex-direction:column;gap:4px}
+.ct small{color:#9ca3af;font-size:12px}
+.ct span{color:#fbbf24;font-size:18px}
+a.ct{text-decoration:none;color:inherit}
+
+/* الرئيسية */
+#home{overflow:hidden}
+#bgimg{position:absolute;inset:0;background:url("barca.jpg") center/cover no-repeat;opacity:0;transition:opacity .8s ease}
+#bgcanvas{position:absolute;inset:0;z-index:1}
+#home .card{position:absolute;bottom:0;left:0;right:0;z-index:3;text-align:center;padding-bottom:22px}
+
+/* زرار الصوت */
+#mbtn{position:fixed;bottom:16px;left:16px;z-index:30;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid #fbbf2488;background:#00000066;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+#mbtn:active{transform:scale(.9)}
+#mbtn svg{width:16px;height:16px;fill:none;stroke:#fbbf24;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mbtn .w,#mbtn .x{transition:opacity .2s}
+#mbtn .x{opacity:0}
+#mbtn.off .w{opacity:0}
+#mbtn.off .x{opacity:1}
+#mbtn.on{animation:ring 2s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #fbbf2466}100%{box-shadow:0 0 0 10px #fbbf2400}}
